@@ -2,6 +2,17 @@
 (() => {
   'use strict';
   const root = document.documentElement;
+
+  // Logo intro: click or any key skips it; removed from the page once it has faded out.
+  const intro = document.querySelector('.ha-intro');
+  if (intro) {
+    const skip = () => intro.classList.add('is-done');
+    intro.addEventListener('click', skip);
+    window.addEventListener('keydown', skip, { once: true });
+    intro.addEventListener('animationend', (event) => {
+      if (event.target === intro && event.animationName === 'haIntroOut') intro.remove();
+    });
+  }
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const motionOff = () => motionQuery.matches;
   root.classList.toggle('motion-reduced', motionOff());
