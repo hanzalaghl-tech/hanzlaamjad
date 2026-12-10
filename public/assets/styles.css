@@ -207,3 +207,5 @@ html.no-intro .ha-intro{display:none}
 @keyframes haIntroLine{to{transform:translateX(-50%) scaleX(1)}}
 @keyframes haIntroOut{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.ha-intro{display:none}}
+
+@media(min-width:1000px){.reviews-grid--three{grid-template-columns:repeat(3,minmax(0,1fr))}}

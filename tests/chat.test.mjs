@@ -70,7 +70,7 @@ test('the updated page has feedback above contact and only public configuration 
  assert.match(html,/<script type="module" src="\/assets\/chat.js">/);
  assert.match(html,/id="chat-launcher"[^>]+aria-expanded="false"/);
  assert.match(html,/id="chat-panel"[^>]+hidden/);
- assert.ok(!html.includes('AggregateRating'));assert.equal((html.match(/class="review-card"/g)||[]).length,2);assert.match(html,/Jawad Ali S\./);assert.match(html,/Saad A\./);
+ assert.ok(!html.includes('AggregateRating'));assert.equal((html.match(/class="review-card"/g)||[]).length,3);assert.match(html,/Shane M\./);assert.match(html,/Jawad Ali S\./);assert.match(html,/Saad A\./);
 });
 
 test('email handoff requires a WhatsApp number or an explicit skip before sending',async()=>{
